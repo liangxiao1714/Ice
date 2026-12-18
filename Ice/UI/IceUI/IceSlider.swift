@@ -53,19 +53,23 @@ struct IceSlider<Value: BinaryFloatingPoint, ValueLabel: View>: View {
         CompactSlider(
             value: $value,
             in: bounds,
-            step: step ?? 0,
-            handleVisibility: .hovering(width: 0),
-            minHeight: 0,
-            gestureOptions: .default.subtracting([.scrollWheel])
-        ) {
-            valueLabel
-                .frame(height: height)
-        }
-        .compactSliderDisabledHapticFeedback(true)
-        .compactSliderSecondaryColor(
-            progressColor: .accentColor.opacity(0.5),
-            focusedProgressColor: .accentColor.opacity(0.75)
+            step: step ?? 0
         )
+        .compactSliderHandleStyle(.rectangle(visibility: .focused, width: 0))
+        .compactSliderOptionsByRemoving(.enabledHapticFeedback, .scrollWheel)
+        .compactSliderProgress { configuration in
+            Rectangle()
+                .fill(
+                    configuration.focusState.isFocused
+                        ? Color.accentColor.opacity(0.75)
+                        : Color.accentColor.opacity(0.5)
+                )
+        }
+        .frame(height: height)
+        .overlay {
+            valueLabel
+                .allowsHitTesting(false)
+        }
         .clipShape(borderShape)
         .contentShape([.interaction, .focusEffect], borderShape)
     }

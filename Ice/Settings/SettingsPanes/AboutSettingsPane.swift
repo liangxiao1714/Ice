@@ -17,7 +17,7 @@ struct AboutSettingsPane: View {
 
     private var contributeURL: URL {
         // swiftlint:disable:next force_unwrapping
-        URL(string: "https://github.com/jordanbaird/Ice")!
+        URL(string: "https://github.com/liangxiao1714/Ice")!
     }
 
     private var issuesURL: URL {
@@ -58,12 +58,6 @@ struct AboutSettingsPane: View {
     private func mainContent(containerShape: some InsettableShape) -> some View {
         IceSection(spacing: 0, options: .plain) {
             appIconAndCopyrightSection
-                .layoutPriority(1)
-
-            Spacer(minLength: 0)
-                .frame(maxHeight: 20)
-
-            updatesSection
                 .layoutPriority(1)
         }
         .padding(.top, 5)

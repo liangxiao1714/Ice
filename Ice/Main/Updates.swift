@@ -19,8 +19,12 @@ final class UpdatesManager: NSObject, ObservableObject {
     private(set) weak var appState: AppState?
 
     /// The underlying updater controller.
+    ///
+    /// The updater is intentionally never started in this fork, so the app
+    /// never contacts the upstream appcast or replaces itself with an
+    /// upstream (non-localized) build.
     private(set) lazy var updaterController = SPUStandardUpdaterController(
-        startingUpdater: true,
+        startingUpdater: false,
         updaterDelegate: self,
         userDriverDelegate: self
     )
@@ -72,7 +76,7 @@ final class UpdatesManager: NSObject, ObservableObject {
         #if DEBUG
         // Checking for updates hangs in debug mode.
         let alert = NSAlert()
-        alert.messageText = "Checking for updates is not supported in debug mode."
+        alert.messageText = String(localized: "Checking for updates is not supported in debug mode.")
         alert.runModal()
         #else
         guard let appState else {
@@ -122,8 +126,8 @@ extension UpdatesManager: @preconcurrency SPUStandardUserDriverDelegate {
         if !state.userInitiated {
             appState.userNotificationManager.addRequest(
                 with: .updateCheck,
-                title: "A new update is available",
-                body: "Version \(update.displayVersionString) is now available"
+                title: String(localized: "A new update is available"),
+                body: String(localized: "Version \(update.displayVersionString) is now available")
             )
         }
     }
